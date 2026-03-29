@@ -2,26 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    /* Blazion Amber Kinetic Palette */
+    --background: #111111;
+    --foreground: #F9FAFB;
+    
+    --primary: #F97316;
+    --secondary: #FB923C;
+    --accent: #FACC15;
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+    /* Tonal Layering Surfaces */
+    --surface-lowest: #0E0E0E;
+    --surface: #111111;
+    --surface-low: #1C1B1B;
+    --surface-content: #201F1F;
+    --surface-high: #2A2A2A;
+    --surface-highest: #353534;
+    --surface-variant: rgba(229, 226, 225, 0.04);
+    
+    /* Text */
+    --on-surface: #E5E2E1;
+    --on-surface-variant: #A3A3A3;
+    --text-primary: #F9FAFB;
+    --text-muted: #9CA3AF;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Smooth cinematic scrolling */
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar for cleaner look */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-highest);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Cinematic Mesh Background */
+  .mesh-gradient {
+    background: radial-gradient(circle at top left, rgba(249,115,22,0.15) 0%, transparent 40%),
+                radial-gradient(circle at bottom right, rgba(251,146,60,0.1) 0%, transparent 40%);
+  }
+
+  /* Grain Texture Overlay */
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Glassmorphism helpers */
+  .glass-panel {
+    @apply bg-surface/60 backdrop-blur-[20px] shadow-[0_4px_30px_rgba(0,0,0,0.5)];
+  }
+
+  .amber-shadow {
+    box-shadow: 0 10px 40px -10px rgba(249, 115, 22, 0.4);
   }
 }
